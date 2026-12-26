@@ -10,18 +10,21 @@ class ProductController extends Controller
 {
     public function list()
     {
-        $products = Product::select('id','name','image','created_at')
-                            ->when(request('searchKey'),function($query){
-                                $query->where("name","like" ,"%".request("searchKey")."%");
-                            })
-                            ->paginate(5);
+        $products = Product::select('id', 'name', 'image', 'created_at')
+            ->when(request('searchKey'), function ($query) {
+                $query->where("name", "like", "%" . request("searchKey") . "%");
+            })
+            ->orderBy('created_at', 'desc')
+            ->paginate(5);
 
         return view('admin.product.list', compact('products'));
     }
     public function createPage()
     {
-        $categories  = Category::select('id', 'name')->get();
+        $categories = Category::select('id', 'name')->get();
+
         $ingredients = collect();
+
         return view('admin.product.create', compact('categories', 'ingredients'));
     }
 
@@ -30,13 +33,6 @@ class ProductController extends Controller
         $request->validate([
             'categoryId' => 'required|exists:categories,id',
         ]);
-
-        // $category = Category::findOrFail($request->categoryId);
-
-        // $ingredients = $category->ingredients()
-        //     ->select('ingredients.id', 'ingredients.name')
-        //     ->orderBy('ingredients.name')
-        //     ->get();
 
         $ingredients = Ingredient::with('categories')
             ->select('id', 'name')
