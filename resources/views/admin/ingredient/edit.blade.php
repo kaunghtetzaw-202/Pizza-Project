@@ -171,7 +171,7 @@
                             id="editIngredientPrice"
                             name="price"
                             min="0"
-                            step="1000"
+                            step="500"
                             value="{{ old('price', $ingredient->price) }}"
                             class="form-control @error('price') is-invalid @enderror"
                             required>
