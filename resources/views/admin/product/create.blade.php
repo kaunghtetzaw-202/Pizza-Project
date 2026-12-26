@@ -4,8 +4,8 @@
     Create Product
 @endsection
 
-
 @section('content')
+
     <div class="content-card product-create-card">
 
         <form action="{{ route('admin#createProduct') }}" method="POST" enctype="multipart/form-data">
@@ -20,9 +20,7 @@
                     <div class="image-upload-card">
 
                         <div class="image-preview" id="imagePreview">
-
                             <i class="fa-solid fa-pizza-slice"></i>
-
                         </div>
 
                         <label class="upload-btn">
@@ -48,8 +46,6 @@
 
                 </div>
 
-
-                {{-- Product Information --}}
                 <div class="col-md-8">
 
                     {{-- Product Name --}}
@@ -75,8 +71,6 @@
 
                     </div>
 
-
-                    {{-- CATEGORY AND INGREDIENTS --}}
                     <div class="row g-3 product-selection-row">
 
                         {{-- CATEGORY --}}
@@ -90,12 +84,11 @@
 
                             </label>
 
-                            <select name="categoryId" id="categoryId" class="form-select @error('categoryId') is-invalid @enderror"
-                                required>
+                            <select name="categoryId" id="categoryId"
+                                class="form-select @error('categoryId') is-invalid @enderror" required>
 
                                 <option value="">
                                     Select Category
-
                                 </option>
 
                                 @foreach ($categories as $item)
@@ -130,6 +123,19 @@
 
                             @php
                                 $selectedIngredients = (array) old('ingredients', []);
+
+                                // Group all ingredients by their categories.
+                                $groupedIngredients = [];
+
+                                foreach ($ingredients as $ingredient) {
+                                    $category = $ingredient->categories->first();
+
+                                    $categoryName = $category ? $category->name : 'Uncategorized';
+
+                                    $groupedIngredients[$categoryName][] = $ingredient;
+                                }
+
+                                ksort($groupedIngredients);
                             @endphp
 
                             <details class="product-ingredient-dropdown">
@@ -144,17 +150,25 @@
 
                                 <div class="product-ingredient-menu" id="ingredientList">
 
-                                    @forelse ($ingredients as $ingredient)
-                                        <label class="product-ingredient-option">
+                                    @forelse ($groupedIngredients as $categoryName => $categoryIngredients)
+                                        <div class="product-ingredient-category-header">
 
-                                            <input type="checkbox" name="ingredients[]" value="{{ $ingredient->id }}"
-                                                @checked(in_array($ingredient->id, $selectedIngredients))>
+                                            {{ $categoryName }}
 
-                                            <span>
-                                                {{ $ingredient->name }}
-                                            </span>
+                                        </div>
 
-                                        </label>
+                                        @foreach ($categoryIngredients as $ingredient)
+                                            <label class="product-ingredient-option">
+
+                                                <input type="checkbox" name="ingredients[]" value="{{ $ingredient->id }}"
+                                                    @checked(in_array($ingredient->id, $selectedIngredients))>
+
+                                                <span>
+                                                    {{ $ingredient->name }}
+                                                </span>
+
+                                            </label>
+                                        @endforeach
 
                                     @empty
 
@@ -206,8 +220,6 @@
 
                     </div>
 
-
-                    {{-- DESCRIPTION --}}
                     <div class="mt-4 form-group">
 
                         <label class="form-label">
@@ -233,8 +245,6 @@
 
             </div>
 
-
-            {{-- Form Actions --}}
             <hr class="product-form-divider">
 
             <div class="form-actions">
@@ -258,7 +268,9 @@
         </form>
 
     </div>
+
 @endsection
+
 
 @section('script')
     <script>
@@ -270,14 +282,13 @@
 
             ingredientList.html('');
 
-            // If category is not selected
             if (!categoryId) {
 
                 ingredientList.html(`
-            <p class="p-2 mb-0 text-muted">
-                Please select a category first.
-            </p>
-        `);
+                <p class="p-2 mb-0 text-muted">
+                    Please select a category first.
+                </p>
+            `);
 
                 return;
             }
@@ -294,47 +305,89 @@
 
                 success: function(res) {
 
-                    if (res.ingredients.length > 0) {
+                    ingredientList.html('');
 
-                        $.each(res.ingredients, function(index, ingredient) {
+                    if (!res.ingredients || res.ingredients.length === 0) {
 
-                            ingredientList.append(`
-
-                        <label class="product-ingredient-option">
-
-                            <input
-                                type="checkbox"
-                                name="ingredients[]"
-                                value="${ingredient.id}"
-                            >
-
-                            <span>${$('<div>').text(ingredient.name).html()}</span>
-
-                        </label>
-
+                        ingredientList.html(`
+                        <p class="p-2 mb-0 text-muted">
+                            No ingredients available.
+                        </p>
                     `);
+
+                        return;
+                    }
+
+                    let groupedIngredients = {};
+
+                    $.each(res.ingredients, function(index, ingredient) {
+
+                        if (ingredient.categories && ingredient.categories.length > 0) {
+
+                            $.each(ingredient.categories, function(i, category) {
+
+                                if (!groupedIngredients[category.name]) {
+                                    groupedIngredients[category.name] = [];
+                                }
+
+                                groupedIngredients[category.name].push(ingredient);
+
+                            });
+
+                        } else {
+
+                            if (!groupedIngredients['Uncategorized']) {
+                                groupedIngredients['Uncategorized'] = [];
+                            }
+
+                            groupedIngredients['Uncategorized'].push(ingredient);
+
+                        }
+
+                    });
+
+                    let sortedCategories = Object.keys(groupedIngredients).sort();
+
+                    // Display grouped ingredients
+                    $.each(sortedCategories, function(index, categoryName) {
+                        let categoryHeader = $('<div>')
+                            .addClass('product-ingredient-category-header')
+                            .text(categoryName);
+
+                        ingredientList.append(categoryHeader);
+
+                        $.each(groupedIngredients[categoryName], function(i, ingredient) {
+
+                            let label = $('<label>')
+                                .addClass('product-ingredient-option');
+
+                            let checkbox = $('<input>')
+                                .attr({
+                                    type: 'checkbox',
+                                    name: 'ingredients[]',
+                                    value: ingredient.id
+                                });
+
+                            let name = $('<span>')
+                                .text(ingredient.name);
+
+                            label.append(checkbox, name);
+
+                            ingredientList.append(label);
 
                         });
 
-                    } else {
-
-                        ingredientList.html(`
-                    <p class="p-2 mb-0 text-muted">
-                        No ingredients available.
-                    </p>
-                `);
-
-                    }
+                    });
 
                 },
 
                 error: function() {
 
                     ingredientList.html(`
-                <p class="p-2 mb-0 text-danger">
-                    Unable to load ingredients.
-                </p>
-            `);
+                    <p class="p-2 mb-0 text-danger">
+                        Unable to load ingredients.
+                    </p>
+                `);
 
                 }
 

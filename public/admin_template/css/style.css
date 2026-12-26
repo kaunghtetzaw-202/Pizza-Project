@@ -1196,6 +1196,70 @@ Product CSS
     transition: background .2s ease;
 }
 
+/* =====================================
+   INGREDIENT CATEGORY GROUPING
+===================================== */
+
+.product-ingredient-category-header {
+    padding: 12px 15px;
+
+    margin-top: 10px;
+    margin-bottom: 6px;
+
+    background: #fff2e6;
+
+    color: #ff6b00;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    border-left: 3px solid #ff6b00;
+
+    border-radius: 6px;
+
+    cursor: default;
+
+    user-select: none;
+}
+
+/* Ingredient checkbox rows */
+
+.product-ingredient-menu .product-ingredient-option {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 12px 15px;
+
+    cursor: pointer;
+}
+
+/* Hover effect */
+
+.product-ingredient-menu .product-ingredient-option:hover {
+    background: #fff5eb;
+}
+
+/* Checkbox */
+
+.product-ingredient-menu .product-ingredient-option input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+
+    accent-color: #ff6b00;
+
+    cursor: pointer;
+}
+
+/* Ingredient text */
+
+.product-ingredient-menu .product-ingredient-option span {
+    font-size: 15px;
+
+    color: #263650;
+}
+
 /* HOVER */
 
 .product-create-card .product-ingredient-option:hover {
@@ -2055,22 +2119,18 @@ Product CSS
     color:#94a3b8;
 }
 
-/* ==========================================
-   PRODUCT LIST RESPONSIVE CSS
-========================================== */
+/* ==========================================================
+   1. PRODUCT LIST
+========================================================== */
 
-
-/* MAIN CONTAINER */
-
+/* Main Container */
 .product-list-container {
     width: 100%;
     max-width: 100%;
     min-width: 0;
 }
 
-
-/* PRODUCT HEADER */
-
+/* Header */
 .product-list-container .product-header {
     display: flex;
     justify-content: space-between;
@@ -2085,262 +2145,125 @@ Product CSS
     overflow-wrap: anywhere;
 }
 
-
-/* ADD PRODUCT BUTTON */
-
+/* Add Product Button */
 .product-list-container .product-header .order-btn {
     flex-shrink: 0;
     white-space: nowrap;
-}
 
-/* ADD PRODUCT BUTTON GLOW */
-
-.product-list-container .product-header .order-btn {
     background: #ff6b00;
     color: #fff;
+
     border: 1px solid #ff6b00;
     border-radius: 10px;
+
     padding: 12px 22px;
+
     font-weight: 600;
     text-decoration: none;
-    box-shadow: 0 0 10px rgba(255, 107, 0, 0.35),
-                0 0 20px rgba(255, 107, 0, 0.15);
+
+    box-shadow:
+        0 0 10px rgba(255, 107, 0, 0.35),
+        0 0 20px rgba(255, 107, 0, 0.15);
+
     transition: all 0.3s ease;
 }
 
 .product-list-container .product-header .order-btn:hover {
     background: #ff944d;
     color: #fff;
-    box-shadow: 0 0 12px rgba(255, 107, 0, 0.65),
-                0 0 25px rgba(255, 107, 0, 0.4);
+
+    box-shadow:
+        0 0 12px rgba(255, 107, 0, 0.65),
+        0 0 25px rgba(255, 107, 0, 0.4);
+
     transform: translateY(-2px);
 }
 
 .product-list-container .product-header .order-btn:active {
     transform: translateY(0);
+
     box-shadow: 0 0 8px rgba(255, 107, 0, 0.3);
 }
 
-
-/* TABLE CARD */
-
+/* Table Card */
 .product-list-container .table-card {
     max-width: 100%;
     min-width: 0;
 }
 
-
-/* TABLE SCROLL CONTAINER */
-
+/* Table Scroll Container */
 .product-list-container .product-table-scroll {
     width: 100%;
     max-width: 100%;
+
     overflow-x: auto;
     overflow-y: hidden;
+
     -webkit-overflow-scrolling: touch;
 }
 
-
-/* PRODUCT TABLE */
-
+/* Product Table */
 .product-list-container .product-table {
     width: 100%;
     min-width: 760px;
     margin-bottom: 0;
 }
 
-
-/* TABLE CELLS */
-
 .product-list-container .product-table th,
 .product-list-container .product-table td {
     vertical-align: middle;
 }
 
-
-/* PRODUCT IMAGE */
-
+/* Product Image */
 .product-list-container .product-image {
     max-width: 100%;
     object-fit: cover;
 }
 
-
-/* PRODUCT NAME */
-
+/* Product Name */
 .product-list-container .product-name {
     overflow-wrap: anywhere;
 }
 
-
-/* ACTION BUTTON CONTAINER */
-
+/* Action Buttons */
 .product-list-container .action-group {
     display: flex;
     justify-content: center;
     align-items: center;
+
     gap: 12px;
     flex-wrap: nowrap;
 }
-
-
-/* PREVENT ACTION BUTTON SHRINKING */
 
 .product-list-container .action-btn {
     flex-shrink: 0;
 }
 
 
-/* ==========================================
-   TABLET
-   992px AND BELOW
-========================================== */
+/* ==========================================================
+   2. EDIT PRODUCT PAGE
+========================================================== */
 
-@media (max-width: 992px) {
-
-    .product-list-container {
-        width: 100%;
-    }
-
-    .product-list-container .product-header {
-        gap: 15px;
-    }
-
-    .product-list-container .table-card {
-        max-width: 100%;
-    }
-
-    .product-list-container .product-table {
-        min-width: 760px;
-    }
-
-}
-
-
-/* ==========================================
-   MOBILE
-   768px AND BELOW
-========================================== */
-
-@media (max-width: 768px) {
-
-    /* HEADER */
-
-    .product-list-container .product-header {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 15px;
-    }
-
-    .product-list-container .page-subheading {
-        margin-left: 0 !important;
-    }
-
-
-    /* ADD PRODUCT BUTTON */
-
-    .product-list-container .product-header .order-btn {
-        width: 100%;
-        text-align: center;
-    }
-
-
-    /* TABLE CARD */
-
-    .product-list-container .table-card {
-        width: 100%;
-        padding: 15px;
-    }
-
-
-    /* SCROLLABLE TABLE */
-
-    .product-list-container .product-table-scroll {
-        overflow-x: auto;
-    }
-
-    .product-list-container .product-table {
-        min-width: 760px;
-    }
-
-
-    /* ACTION BUTTONS */
-
-    .product-list-container .action-group {
-        gap: 10px;
-    }
-
-}
-
-
-/* ==========================================
-   SMALL MOBILE
-   480px AND BELOW
-========================================== */
-
-@media (max-width: 480px) {
-
-    .product-list-container {
-        width: 100%;
-    }
-
-
-    /* HEADER */
-
-    .product-list-container .product-header {
-        gap: 12px;
-    }
-
-
-    /* TABLE CARD */
-
-    .product-list-container .table-card {
-        padding: 12px;
-    }
-
-
-    /* TABLE */
-
-    .product-list-container .product-table {
-        min-width: 760px;
-    }
-
-}
-
-/* =========================================
-   EDIT PRODUCT - RESPONSIVE ONLY
-========================================= */
-
-/* PAGE CONTAINER */
-
+/* Page Container */
 .edit-product-page {
     width: 100%;
     min-width: 0;
     max-width: 100%;
 }
 
-
-/* MAIN CONTENT CARD */
-
+/* Main Content Card */
 .edit-product-page .content-card {
     max-width: 100%;
     min-width: 0;
 }
 
-
-/* BOOTSTRAP GRID */
-
-.edit-product-page .row {
-    min-width: 0;
-}
-
+/* Bootstrap Grid */
+.edit-product-page .row,
 .edit-product-page .row > div {
     min-width: 0;
 }
 
-
-/* IMAGE */
-
+/* Image Upload */
 .edit-product-page .image-upload-card {
     max-width: 100%;
     min-width: 0;
@@ -2351,15 +2274,54 @@ Product CSS
     overflow: hidden;
 }
 
-.edit-product-page .image-preview img {
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
+/* =====================================
+   EDIT PRODUCT IMAGE PREVIEW FIX
+===================================== */
+
+.edit-product-page .image-preview {
+    width: 100%;
+    height: 300px;
+
+    overflow: hidden;
+    border-radius: 20px;
+
+    position: relative;
 }
 
+.edit-product-page .image-preview img {
+    display: block;
 
-/* FORM FIELDS */
+    width: 100%;
+    height: 100%;
 
+    max-width: none;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .edit-product-page .image-preview {
+        height: 260px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .edit-product-page .image-preview {
+        width: 100%;
+        height: 250px;
+    }
+
+    .edit-product-page .image-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+/* Form Fields */
 .edit-product-page .form-control,
 .edit-product-page .form-select {
     max-width: 100%;
@@ -2371,23 +2333,75 @@ Product CSS
     resize: vertical;
 }
 
-
-/* UPLOAD BUTTON */
-
+/* Upload Button */
 .edit-product-page .upload-btn {
     max-width: 100%;
 }
 
-
-/* ACTION BUTTONS */
+/* =====================================
+   UPDATE PRODUCT BUTTON
+===================================== */
 
 .edit-product-page .order-btn {
-    max-width: 100%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    padding: 14px 28px;
+
+    background: #ff6b00;
+    color: #ffffff;
+
+    border: 1px solid #ff6b00;
+    border-radius: 12px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 10px rgba(255, 107, 0, 0.35),
+        0 0 20px rgba(255, 107, 0, 0.15);
+
+    transition: all 0.3s ease;
 }
 
+/* Hover */
 
-/* DANGER ZONE */
+.edit-product-page .order-btn:hover {
+    background: #ff8533;
+    border-color: #ff8533;
+    color: #ffffff;
 
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 15px rgba(255, 107, 0, 0.6),
+        0 0 30px rgba(255, 107, 0, 0.3);
+}
+
+/* Active */
+
+.edit-product-page .order-btn:active {
+    transform: translateY(0);
+
+    box-shadow:
+        0 0 8px rgba(255, 107, 0, 0.3);
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+
+    .edit-product-page .order-btn {
+        width: 100%;
+    }
+
+}
+
+/* Danger Card Container */
 .edit-product-page .danger-card {
     max-width: 100%;
     min-width: 0;
@@ -2402,317 +2416,31 @@ Product CSS
 }
 
 
-/* =========================================
-   TABLET
-   992px AND BELOW
-========================================= */
-
-@media (max-width: 992px) {
-
-    .edit-product-page .content-card {
-        max-width: 100%;
-    }
-
-    .edit-product-page .image-upload-card {
-        width: 100%;
-    }
-
-    .edit-product-page .danger-card {
-        width: 100%;
-    }
-
-}
-
-
-/* =========================================
-   MOBILE
-   767px AND BELOW
-========================================= */
-
-@media (max-width: 767px) {
-
-    /* MAIN CARD */
-
-    .edit-product-page .content-card {
-        width: 100%;
-        padding: 20px;
-    }
-
-
-    /* IMAGE SECTION */
-
-    .edit-product-page .image-upload-card {
-        width: 100%;
-        margin-bottom: 10px;
-    }
-
-    .edit-product-page .image-preview {
-        width: 100%;
-        max-width: 100%;
-    }
-
-    .edit-product-page .image-preview img {
-        max-width: 100%;
-        height: auto;
-    }
-
-
-    /* UPLOAD BUTTON */
-
-    .edit-product-page .upload-btn {
-        max-width: 100%;
-    }
-
-
-    /* FORM INPUTS */
-
-    .edit-product-page .form-control,
-    .edit-product-page .form-select {
-        width: 100%;
-    }
-
-
-    /* DESCRIPTION */
-
-    .edit-product-page textarea {
-        width: 100%;
-    }
-
-
-    /* UPDATE BUTTON */
-
-    .edit-product-page .order-btn {
-        width: 100%;
-    }
-
-
-    /* CANCEL BUTTON */
-
-    .edit-product-page .action-footer {
-        margin-right: 0 !important;
-    }
-
-
-    /* DANGER CARD */
-
-    .edit-product-page .danger-card {
-        width: 100%;
-        padding: 20px;
-    }
-
-    .edit-product-page .danger-card .btn-delete {
-        width: 100%;
-    }
-
-}
-
-
-/* =========================================
-   SMALL MOBILE
-   480px AND BELOW
-========================================= */
-
-@media (max-width: 480px) {
-
-    .edit-product-page .content-card {
-        padding: 15px;
-    }
-
-    .edit-product-page .danger-card {
-        padding: 15px;
-    }
-
-
-    /* BUTTONS */
-
-    .edit-product-page .order-btn {
-        width: 100%;
-        white-space: normal;
-    }
-
-    .edit-product-page .danger-card .btn-delete {
-        width: 100%;
-        white-space: normal;
-    }
-
-
-    /* UPLOAD BUTTON */
-
-    .edit-product-page .upload-btn {
-        white-space: normal;
-    }
-
-
-    /* FORM LABELS */
-
-    .edit-product-page .form-label {
-        max-width: 100%;
-    }
-
-}
-/* =========================
-   DANGER ZONE
-========================= */
-
-.danger-card {
-    width: 100%;
-    background: #fff;
-    border: 1px solid #ffe0e0;
-    border-left: 4px solid #dc3545;
-    border-radius: 20px;
-    padding: 25px 30px;
-    margin-top: 25px;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
-}
-
-/* TITLE */
-
-.danger-card h5 {
-    color: #dc3545;
-    font-size: 18px;
-    font-weight: 600;
-    margin-bottom: 8px;
-}
-
-/* DESCRIPTION */
-
-.danger-card p {
-    color: #94a3b8;
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 0;
-}
-
-/* DELETE BUTTON */
-
-.danger-card .btn-delete {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-
-    width: auto;
-    min-width: 170px;
-    height: 45px;
-
-    padding: 12px 20px;
-
-    background: #dc3545;
-    color: white;
-    border: 1px solid #dc3545;
-    border-radius: 12px;
-
-    font-size: 14px;
-    font-weight: 500;
-    white-space: nowrap;
-    flex-shrink: 0;
-
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-/* HOVER EFFECT */
-
-.danger-card .btn-delete:hover {
-    background: #bb2d3b;
-    border-color: #bb2d3b;
-    color: white;
-
-    transform: translateY(-2px);
-
-    box-shadow: 0 8px 20px rgba(220, 53, 69, 0.25);
-}
-
-/* =========================
-   TABLET
-========================= */
-
-@media (max-width: 992px) {
-
-    .danger-card {
-        padding: 22px;
-    }
-
-}
-
-/* =========================
-   MOBILE
-========================= */
-
-@media (max-width: 768px) {
-
-    .danger-card {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 20px;
-        padding: 20px;
-    }
-
-    .danger-card .btn-delete {
-        width: 100%;
-        min-width: 0;
-    }
-
-}
-
-/* =========================
-   SMALL MOBILE
-========================= */
-
-@media (max-width: 480px) {
-
-    .danger-card {
-        padding: 18px;
-        border-radius: 15px;
-    }
-
-    .danger-card h5 {
-        font-size: 17px;
-    }
-
-    .danger-card p {
-        font-size: 13px;
-    }
-
-    .danger-card .btn-delete {
-        width: 100%;
-        font-size: 14px;
-    }
-
-}
-
-/* =====================================
-   EDIT PRODUCT - INGREDIENT SECTION
-===================================== */
-
+/* ==========================================================
+   3. EDIT PRODUCT INGREDIENT DROPDOWN
+========================================================== */
+
+/* Ingredient Section */
 .edit-ingredient-section {
     width: 100%;
 }
 
+/* Label */
 .edit-ingredient-label {
     display: block;
     margin-bottom: 8px;
+
     font-weight: 600;
     color: #333;
 }
 
-
-/* Dropdown container */
-
+/* Dropdown Container */
 .edit-ingredient-dropdown {
     position: relative;
     width: 100%;
 }
 
-
-/* Dropdown trigger */
-
+/* Dropdown Trigger */
 .edit-ingredient-trigger {
     display: flex;
     align-items: center;
@@ -2723,7 +2451,7 @@ Product CSS
 
     padding: 10px 14px;
 
-    background-color: #fff;
+    background: #fff;
     border: 1px solid #ced4da;
     border-radius: 6px;
 
@@ -2731,8 +2459,10 @@ Product CSS
     cursor: pointer;
 
     list-style: none;
-    transition: border-color 0.2s ease,
-                box-shadow 0.2s ease;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .edit-ingredient-trigger::-webkit-details-marker {
@@ -2748,6 +2478,7 @@ Product CSS
     box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.12);
 }
 
+/* Dropdown Arrow */
 .edit-ingredient-trigger i {
     font-size: 12px;
     transition: transform 0.2s ease;
@@ -2757,11 +2488,10 @@ Product CSS
     transform: rotate(180deg);
 }
 
-
-/* Dropdown menu */
-
+/* Dropdown Menu */
 .edit-ingredient-menu {
     position: absolute;
+
     top: calc(100% + 5px);
     left: 0;
 
@@ -2781,18 +2511,33 @@ Product CSS
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.10);
 }
 
+/* Read-only Category Headers */
+.edit-ingredient-category-header {
+    padding: 12px 15px;
+    margin: 10px 0 6px;
 
-/* Individual ingredient */
+    background: #fff2e6;
+    color: #ff6b00;
 
+    font-size: 14px;
+    font-weight: 700;
+
+    border-left: 3px solid #ff6b00;
+    border-radius: 6px;
+
+    cursor: default;
+    user-select: none;
+}
+
+/* Ingredient Options */
 .edit-ingredient-option {
     display: flex;
     align-items: center;
-    gap: 10px;
+
+    gap: 12px;
 
     width: 100%;
-
-    padding: 10px;
-
+    padding: 12px 15px;
     margin: 0;
 
     border-radius: 5px;
@@ -2804,9 +2549,10 @@ Product CSS
 }
 
 .edit-ingredient-option:hover {
-    background-color: #f5f6f8;
+    background: #fff5eb;
 }
 
+/* Ingredient Checkboxes */
 .edit-ingredient-option input {
     width: 16px;
     height: 16px;
@@ -2814,17 +2560,15 @@ Product CSS
     margin: 0;
 
     accent-color: #0d6efd;
-
     cursor: pointer;
 }
 
+/* Ingredient Names */
 .edit-ingredient-option span {
     font-size: 14px;
 }
 
-
-/* Empty, loading and error messages */
-
+/* Empty, Loading and Error Messages */
 .edit-ingredient-empty,
 .edit-ingredient-loading,
 .edit-ingredient-error {
@@ -2847,9 +2591,7 @@ Product CSS
     color: #dc3545;
 }
 
-
 /* Scrollbar */
-
 .edit-ingredient-menu::-webkit-scrollbar {
     width: 6px;
 }
@@ -2863,11 +2605,335 @@ Product CSS
     background: #f8f9fa;
 }
 
-/*
-===============================
-Product CSS
-===============================
-*/
+
+/* ==========================================================
+   4. DANGER ZONE
+========================================================== */
+
+/* Danger Card */
+.danger-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+
+    width: 100%;
+    padding: 25px 30px;
+    margin-top: 25px;
+
+    background: #fff;
+
+    border: 1px solid #ffe0e0;
+    border-left: 4px solid #dc3545;
+    border-radius: 20px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+}
+
+/* Title */
+.danger-card h5 {
+    color: #dc3545;
+
+    font-size: 18px;
+    font-weight: 600;
+
+    margin-bottom: 8px;
+}
+
+/* Description */
+.danger-card p {
+    color: #94a3b8;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    margin-bottom: 0;
+}
+
+/* Delete Button */
+.danger-card .btn-delete {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 8px;
+
+    width: auto;
+    min-width: 170px;
+    height: 45px;
+
+    padding: 12px 20px;
+
+    background: #dc3545;
+    color: #fff;
+
+    border: 1px solid #dc3545;
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    white-space: nowrap;
+    flex-shrink: 0;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+/* Delete Button Hover */
+.danger-card .btn-delete:hover {
+    background: #bb2d3b;
+    border-color: #bb2d3b;
+    color: #fff;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 20px rgba(220, 53, 69, 0.25);
+}
+
+
+/* ==========================================================
+   5. RESPONSIVE STYLES
+========================================================== */
+
+
+/* ----------------------------------------------------------
+   TABLET: 992px AND BELOW
+---------------------------------------------------------- */
+
+@media (max-width: 992px) {
+
+    /* Product List */
+    .product-list-container {
+        width: 100%;
+    }
+
+    .product-list-container .product-header {
+        gap: 15px;
+    }
+
+    .product-list-container .table-card {
+        max-width: 100%;
+    }
+
+    .product-list-container .product-table {
+        min-width: 760px;
+    }
+
+    /* Edit Product */
+    .edit-product-page .content-card {
+        max-width: 100%;
+    }
+
+    .edit-product-page .image-upload-card {
+        width: 100%;
+    }
+
+    .edit-product-page .danger-card {
+        width: 100%;
+    }
+
+    /* Danger Zone */
+    .danger-card {
+        padding: 22px;
+    }
+}
+
+
+/* ----------------------------------------------------------
+   MOBILE: 768px AND BELOW
+---------------------------------------------------------- */
+
+@media (max-width: 768px) {
+
+    /* Product List Header */
+    .product-list-container .product-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .product-list-container .page-subheading {
+        margin-left: 0 !important;
+    }
+
+    /* Add Product Button */
+    .product-list-container .product-header .order-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Product Table */
+    .product-list-container .table-card {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .product-list-container .product-table-scroll {
+        overflow-x: auto;
+    }
+
+    .product-list-container .product-table {
+        min-width: 760px;
+    }
+
+    .product-list-container .action-group {
+        gap: 10px;
+    }
+
+    /* Danger Zone */
+    .danger-card {
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .danger-card .btn-delete {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+
+/* ----------------------------------------------------------
+   EDIT PRODUCT MOBILE: 767px AND BELOW
+---------------------------------------------------------- */
+
+@media (max-width: 767px) {
+
+    /* Main Card */
+    .edit-product-page .content-card {
+        width: 100%;
+        padding: 20px;
+    }
+
+    /* Image Section */
+    .edit-product-page .image-upload-card {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .edit-product-page .image-preview {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .edit-product-page .image-preview img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Upload Button */
+    .edit-product-page .upload-btn {
+        max-width: 100%;
+    }
+
+    /* Form Fields */
+    .edit-product-page .form-control,
+    .edit-product-page .form-select {
+        width: 100%;
+    }
+
+    .edit-product-page textarea {
+        width: 100%;
+    }
+
+    /* Update Button */
+    .edit-product-page .order-btn {
+        width: 100%;
+    }
+
+    /* Cancel Button */
+    .edit-product-page .action-footer {
+        margin-right: 0 !important;
+    }
+
+    /* Danger Card */
+    .edit-product-page .danger-card {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .edit-product-page .danger-card .btn-delete {
+        width: 100%;
+    }
+}
+
+
+/* ----------------------------------------------------------
+   SMALL MOBILE: 480px AND BELOW
+---------------------------------------------------------- */
+
+@media (max-width: 480px) {
+
+    /* Product List */
+    .product-list-container {
+        width: 100%;
+    }
+
+    .product-list-container .product-header {
+        gap: 12px;
+    }
+
+    .product-list-container .table-card {
+        padding: 12px;
+    }
+
+    .product-list-container .product-table {
+        min-width: 760px;
+    }
+
+    /* Edit Product */
+    .edit-product-page .content-card {
+        padding: 15px;
+    }
+
+    .edit-product-page .order-btn {
+        width: 100%;
+        white-space: normal;
+    }
+
+    .edit-product-page .upload-btn {
+        white-space: normal;
+    }
+
+    .edit-product-page .form-label {
+        max-width: 100%;
+    }
+
+    /* Danger Zone */
+    .danger-card {
+        padding: 18px;
+        border-radius: 15px;
+    }
+
+    .danger-card h5 {
+        font-size: 17px;
+    }
+
+    .danger-card p {
+        font-size: 13px;
+    }
+
+    .danger-card .btn-delete {
+        width: 100%;
+        font-size: 14px;
+    }
+
+    .edit-product-page .danger-card {
+        padding: 15px;
+    }
+
+    .edit-product-page .danger-card .btn-delete {
+        width: 100%;
+        white-space: normal;
+    }
+}
+
 /* =========================================================================== */
 
 /* =========================================
@@ -4500,6 +4566,10 @@ Product CSS
    INGREDIENT CSS
 ========================================= */
 
+
+
+
+
 /* =========================================================================================================================================*/
 
 /* =====================================
@@ -4786,6 +4856,10 @@ Product CSS
     }
 
 }
+
+
+
+
 
 
 /* ================================================================================================================================
