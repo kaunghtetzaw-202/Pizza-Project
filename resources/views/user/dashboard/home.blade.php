@@ -29,7 +29,7 @@
 
                 @foreach ($recentSpecials as $item)
                     <div class="col-md-4">
-                        <a href="{{ route('user#productDetail', $item->id) }}" class="text-decoration-none">
+                        <a href="{{ Auth::check() ? route('user#productDetail', $item->id) : route('register') }}" class="text-decoration-none">
                             <div class="card pizza-card">
                                 <img src="{{ asset('product_img/' . $item->image) }}" alt="">
                                 <div class="card-body">

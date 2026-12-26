@@ -75,7 +75,7 @@
                             <!-- PRODUCT IMAGE -->
                             <div class="pizza-image-wrapper">
 
-                                <a href="{{route('user#productDetail',$product->id)}}" class="text-decoration-none">
+                                <a href="{{Auth::check() ? route('user#productDetail', $product->id) : route('register')}}" class="text-decoration-none">
                                     <img src="{{ asset('product_img/' . $product->image) }}" alt="{{ $product->name }}">
                                 </a>
 
@@ -100,7 +100,7 @@
                                         {{ number_format($product->price) }} Ks
                                     </span>
 
-                                    <a href="{{route('user#productDetail',$product->id)}}" type="button" class="pizza-add-btn">
+                                    <a href="{{Auth::check() ? route('user#productDetail', $product->id) : route('register')}}" type="button" class="pizza-add-btn">
                                         <i class="fa-solid fa-plus"></i>
                                         Add
                                     </a>
